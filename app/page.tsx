@@ -9,10 +9,25 @@ export default function Home() {
   const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
 
+  // ================= AUTH + CLEAN URL =================
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) setUser(data.session.user);
-    });
+    const initAuth = async () => {
+      const { data } = await supabase.auth.getSession();
+      if (data.session) {
+        setUser(data.session.user);
+      }
+
+      // ✅ REMOVE HASH (#access_token...)
+      if (window.location.hash) {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname
+        );
+      }
+    };
+
+    initAuth();
 
     const {
       data: { subscription },
@@ -23,6 +38,7 @@ export default function Home() {
     return () => subscription.unsubscribe();
   }, []);
 
+  // ================= LOAD BOOKMARKS =================
   useEffect(() => {
     if (user) fetchBookmarks();
   }, [user]);
@@ -64,14 +80,12 @@ export default function Home() {
     fetchBookmarks();
   }
 
-  /* ================= LOGIN SCREEN ================= */
-
+  // ================= LOGIN SCREEN =================
   if (!user)
     return (
       <div className="main-bg">
         <div className="glass-container login-center">
           <h1 className="center-title">🔖 Smart Bookmark</h1>
-
           <button className="google-btn" onClick={login}>
             Sign in with Google
           </button>
@@ -79,25 +93,21 @@ export default function Home() {
       </div>
     );
 
-  /* ================= DASHBOARD ================= */
-
+  // ================= DASHBOARD =================
   return (
     <div className="main-bg">
       <div className="glass-container">
 
-        {/* CENTER TITLE */}
         <div className="top-title">
           <h1>🔖 Smart Bookmark</h1>
         </div>
 
-        {/* USER SECTION RIGHT */}
         <div className="user-section">
           <p>Logged in as</p>
           <strong>{user.email}</strong>
           <button onClick={logout}>Logout</button>
         </div>
 
-        {/* INPUTS */}
         <div className="input-row">
           <input
             placeholder="Title"
@@ -114,7 +124,6 @@ export default function Home() {
           <button onClick={addBookmark}>Add</button>
         </div>
 
-        {/* GRID */}
         <div className="grid">
           {bookmarks.map((b) => (
             <div key={b.id} className="card">
