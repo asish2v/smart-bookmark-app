@@ -1,0 +1,164 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* BACKGROUND */
+
+.main-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #5f6fff, #b300ff);
+  padding: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* GLASS CONTAINER */
+
+.glass-container {
+  width: 1200px;
+  padding: 40px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+/* LOGIN CENTER */
+
+.login-center {
+  width: 500px;
+  text-align: center;
+}
+
+.center-title {
+  color: white;
+  margin-bottom: 40px;
+  font-size: 36px;
+}
+
+/* GOOGLE BUTTON */
+
+.google-btn {
+  padding: 14px 30px;
+  background: white;
+  border: none;
+  border-radius: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.google-btn:hover {
+  background: #f2f2f2;
+}
+
+/* CENTER TITLE (DASHBOARD) */
+
+.top-title {
+  text-align: center;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.top-title h1 {
+  font-size: 36px;
+}
+
+/* USER SECTION */
+
+.user-section {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  text-align: right;
+  color: white;
+}
+
+.user-section p {
+  margin: 0;
+  margin-bottom: 6px;
+}
+
+.user-section strong {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.user-section button {
+  padding: 6px 16px;
+  background: #ff3b3b;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+/* INPUT ROW */
+
+.input-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-weight: bold;
+}
+
+.input-row button {
+  padding: 12px 22px;
+  background: #00c851;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* GRID */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+
+.card {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 30px;
+  border-radius: 20px;
+  position: relative;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.card a {
+  color: #1e4fff;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* DELETE */
+
+.delete {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: #8b0000;
+  cursor: pointer;
+}
